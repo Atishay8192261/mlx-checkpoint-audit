@@ -1,0 +1,175 @@
+{
+  "model": "Qwen3-0.6B-4bit",
+  "lora_layers": 8,
+  "samples_per_mode": 5,
+  "runs": [
+    {
+      "tokens": 128,
+      "measurements": {
+        "baseline": {
+          "mlx": "0.32.5",
+          "mlx_lm": "0.32.3.dev8+g0d4d3d04f",
+          "loss": 1.7165420055389404,
+          "trainable_parameters": 163840,
+          "samples_ms": [
+            36.60595789551735,
+            36.35904099792242,
+            50.964999943971634,
+            93.59199996106327,
+            56.1593750026077
+          ],
+          "samples_peak_extra_bytes": [
+            403029780,
+            403029780,
+            403029780,
+            403029780,
+            398679576
+          ],
+          "median_ms": 50.964999943971634,
+          "median_peak_extra_bytes": 403029780
+        },
+        "layer-checkpoint": {
+          "mlx": "0.32.5",
+          "mlx_lm": "0.32.3.dev8+g0d4d3d04f",
+          "loss": 1.7165420055389404,
+          "trainable_parameters": 163840,
+          "samples_ms": [
+            45.81129108555615,
+            89.74774996750057,
+            78.34137510508299,
+            55.255290819332004,
+            59.30658313445747
+          ],
+          "samples_peak_extra_bytes": [
+            359959832,
+            354687768,
+            359959832,
+            359959832,
+            359959832
+          ],
+          "median_ms": 59.30658313445747,
+          "median_peak_extra_bytes": 359959832
+        }
+      },
+      "agreement": {
+        "match": true,
+        "max_abs_error": 0.0,
+        "mismatches": [],
+        "loss_match": true,
+        "exact_arrays": true
+      }
+    },
+    {
+      "tokens": 512,
+      "measurements": {
+        "layer-checkpoint": {
+          "mlx": "0.32.5",
+          "mlx_lm": "0.32.3.dev8+g0d4d3d04f",
+          "loss": 0.6681979894638062,
+          "trainable_parameters": 163840,
+          "samples_ms": [
+            266.05099998414516,
+            217.32029202394187,
+            225.4344578832388,
+            237.7114580012858,
+            234.62374997325242
+          ],
+          "samples_peak_extra_bytes": [
+            1304003864,
+            1304003864,
+            1304003864,
+            1304003864,
+            1304003864
+          ],
+          "median_ms": 234.62374997325242,
+          "median_peak_extra_bytes": 1304003864
+        },
+        "baseline": {
+          "mlx": "0.32.5",
+          "mlx_lm": "0.32.3.dev8+g0d4d3d04f",
+          "loss": 0.6681979894638062,
+          "trainable_parameters": 163840,
+          "samples_ms": [
+            230.3431669715792,
+            215.7387079205364,
+            213.58162490651011,
+            219.66845891438425,
+            211.63137489929795
+          ],
+          "samples_peak_extra_bytes": [
+            1580373780,
+            1580373780,
+            1580373780,
+            1570936596,
+            1580373780
+          ],
+          "median_ms": 215.7387079205364,
+          "median_peak_extra_bytes": 1580373780
+        }
+      },
+      "agreement": {
+        "match": true,
+        "max_abs_error": 0.0,
+        "mismatches": [],
+        "loss_match": true,
+        "exact_arrays": true
+      }
+    },
+    {
+      "tokens": 1024,
+      "measurements": {
+        "baseline": {
+          "mlx": "0.32.5",
+          "mlx_lm": "0.32.3.dev8+g0d4d3d04f",
+          "loss": 0.4563004672527313,
+          "trainable_parameters": 163840,
+          "samples_ms": [
+            490.6014159787446,
+            495.67029206082225,
+            472.04579203389585,
+            486.7828341666609,
+            469.2926669958979
+          ],
+          "samples_peak_extra_bytes": [
+            3129398548,
+            3129398548,
+            3129398548,
+            3129398548,
+            3129398548
+          ],
+          "median_ms": 486.7828341666609,
+          "median_peak_extra_bytes": 3129398548
+        },
+        "layer-checkpoint": {
+          "mlx": "0.32.5",
+          "mlx_lm": "0.32.3.dev8+g0d4d3d04f",
+          "loss": 0.4563004672527313,
+          "trainable_parameters": 163840,
+          "samples_ms": [
+            492.32429219409823,
+            496.58100004307926,
+            482.8637498430908,
+            490.5334999784827,
+            511.3077498972416
+          ],
+          "samples_peak_extra_bytes": [
+            2624507160,
+            2624507160,
+            2624507160,
+            2624507160,
+            2624507160
+          ],
+          "median_ms": 492.32429219409823,
+          "median_peak_extra_bytes": 2624507160
+        }
+      },
+      "agreement": {
+        "match": true,
+        "max_abs_error": 0.0,
+        "mismatches": [],
+        "loss_match": true,
+        "exact_arrays": true
+      }
+    }
+  ]
+}

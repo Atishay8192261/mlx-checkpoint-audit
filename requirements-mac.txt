@@ -1,0 +1,2 @@
+mlx==0.32.5
+mlx-lm @ git+https://github.com/ml-explore/mlx-lm.git@0d4d3d04f8ab7ce4a51e7209e8615755a48ba94d

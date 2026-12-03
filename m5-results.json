@@ -1,0 +1,144 @@
+{
+  "mlx": "0.32.5",
+  "device": "gpu",
+  "atol": 1e-06,
+  "rtol": 0.0001,
+  "learning_rate": 0.01,
+  "checks": {
+    "explicit_weights": {
+      "match": true,
+      "steps": [
+        {
+          "step": 1,
+          "match": true,
+          "loss_before_update": {
+            "reference": 208.4326171875,
+            "checkpointed": 208.4326171875
+          },
+          "gradients": {
+            "match": true,
+            "max_abs_error": 0.0,
+            "mismatches": []
+          },
+          "updated_weights": {
+            "match": true,
+            "max_abs_error": 0.0,
+            "mismatches": []
+          }
+        },
+        {
+          "step": 2,
+          "match": true,
+          "loss_before_update": {
+            "reference": 206.58303833007812,
+            "checkpointed": 206.58303833007812
+          },
+          "gradients": {
+            "match": true,
+            "max_abs_error": 0.0,
+            "mismatches": []
+          },
+          "updated_weights": {
+            "match": true,
+            "max_abs_error": 0.0,
+            "mismatches": []
+          }
+        }
+      ]
+    },
+    "closure_weights": {
+      "match": false,
+      "steps": [
+        {
+          "step": 1,
+          "match": false,
+          "loss_before_update": {
+            "reference": 208.4326171875,
+            "checkpointed": 208.4326171875
+          },
+          "gradients": {
+            "match": false,
+            "max_abs_error": 21.830013275146484,
+            "mismatches": [
+              "weight"
+            ]
+          },
+          "updated_weights": {
+            "match": false,
+            "max_abs_error": 0.21830016374588013,
+            "mismatches": [
+              "weight"
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "match": false,
+          "loss_before_update": {
+            "reference": 206.58303833007812,
+            "checkpointed": 208.4326171875
+          },
+          "gradients": {
+            "match": false,
+            "max_abs_error": 18.763446807861328,
+            "mismatches": [
+              "weight"
+            ]
+          },
+          "updated_weights": {
+            "match": false,
+            "max_abs_error": 0.2752097249031067,
+            "mismatches": [
+              "weight"
+            ]
+          }
+        }
+      ]
+    },
+    "qwen_module_checkpoint": {
+      "match": true,
+      "steps": [
+        {
+          "step": 1,
+          "match": true,
+          "loss_before_update": {
+            "reference": 4.8393659591674805,
+            "checkpointed": 4.8393659591674805
+          },
+          "gradients": {
+            "match": true,
+            "max_abs_error": 0.0,
+            "mismatches": []
+          },
+          "updated_weights": {
+            "match": true,
+            "max_abs_error": 0.0,
+            "mismatches": []
+          }
+        },
+        {
+          "step": 2,
+          "match": true,
+          "loss_before_update": {
+            "reference": 4.837790489196777,
+            "checkpointed": 4.837790489196777
+          },
+          "gradients": {
+            "match": true,
+            "max_abs_error": 0.0,
+            "mismatches": []
+          },
+          "updated_weights": {
+            "match": true,
+            "max_abs_error": 0.0,
+            "mismatches": []
+          }
+        }
+      ],
+      "model": "Qwen3-0.6B-4bit",
+      "mlx_lm": "0.32.3.dev8+g0d4d3d04f",
+      "training_tokens": 24,
+      "trainable_parameters": 20480
+    }
+  }
+}
