@@ -35,6 +35,28 @@ The model is Qwen3-0.6B 4-bit with rank-4 adapters on the query and value projec
 
 The measured run used macOS 26.6.2, MLX 0.32.5, and MLX-LM `0.32.3.dev8+g0d4d3d04f`. [Raw measurements](m5-benchmark.json)
 
+## Choose a checkpoint plan for a memory budget
+
+Compare the default modes with checkpointing only the last four or eight decoder layers:
+
+```sh
+uv run --python 3.12 --with-requirements requirements-mac.txt python benchmark.py \
+  --tokens 1024 --checkpoint-layers 4 8 --samples 7 --peak-budget-mib 3100
+```
+
+`fastest_under_budget` selects the tested mode with the lowest median step time among those that match the baseline loss, gradients, and updated weights exactly and fit the budget on every sample. `null` means no tested mode qualified. The budget applies to MLX peak active memory, including the model, while the original benchmark table reports only the extra memory used during the step.
+
+On the M5, at 1,024 tokens and a 3,100 MiB budget, the uncheckpointed step exceeded the budget in all three runs. Checkpointing four layers fit every time and was the fastest qualifying mode in two runs. Full checkpointing won the third. All tested modes produced identical loss, gradients, and updated weights.
+
+| Decoder layers checkpointed | Highest peak across the runs | Median of the run medians |
+| ---: | ---: | ---: |
+| 0 | 3,304.9 MiB | 474.9 ms |
+| 4 | 3,027.8 MiB | 514.7 ms |
+| 8 | 2,823.4 MiB | 557.3 ms |
+| 28 | 2,871.3 MiB | 549.0 ms |
+
+Each run used seven timed samples per mode and the same pinned Qwen3 checkpoint and eight LoRA layers. [Raw measurements](m5-checkpoint-budget.json)
+
 ## Reproduce the gradient bug
 
 ```sh
